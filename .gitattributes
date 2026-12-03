@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# GitHub language stats: TextMesh Pro is a Unity package, not this project's code
+"Assets/TextMesh Pro/**" linguist-vendored
+*.shader linguist-vendored
+*.cginc linguist-vendored
+*.hlsl linguist-vendored
