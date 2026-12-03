@@ -1,19 +1,26 @@
 # EventSystemBasedUIManager
- Unity Event System based UI Manager
- 
- To use UI Manager Events: 
- 
- -Add a reference for UIEventsSO (Scriptable Object)
- -Invoke methods from UIEventsSO like UIEventsSO.EnableGameplayUIEvent.Invoke();
- 
- Developer's advice: If you will try to use this Manager without any modification make sure your scene setup looks like the SampleScene.
- 
- To test the system on SampleScene: 
- 
- "-Press D to enable, C to disable pause screen UI
 
--Press F to enable, V to disable GameplayUI
+A lightweight, event-driven UI manager for Unity. UI panels listen to events on a ScriptableObject channel, so gameplay code can show or hide UI without holding direct references to it.
 
--Press G to enable win UI, B to enable lose UI"
+## How it works
+- `UIEventsSO` (ScriptableObject) holds the UI events.
+- Any script with a reference to `UIEventsSO` can raise them, for example:
+  `UIEventsSO.EnableGameplayUIEvent.Invoke();`
+- UI panels subscribe to these events and toggle themselves, which keeps gameplay and UI decoupled.
 
-PS: Feel free to use or modify as long as you mention the developer :).
+## Try the sample
+Open `SampleScene` and use the keyboard:
+
+| Key | Action |
+| --- | --- |
+| D / C | Enable / disable the pause screen |
+| F / V | Enable / disable the gameplay UI |
+| G | Show the win screen |
+| B | Show the lose screen |
+
+To use it in your own project, mirror the scene setup in `SampleScene`.
+
+## Tech
+Unity · C# · ScriptableObject event channels
+
+Free to use and modify; please credit the author.
